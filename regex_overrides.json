@@ -1,0 +1,72 @@
+{
+  "_comment": "已人工核验的 DOMAIN-REGEX 显式转换规则：空数组 [] 表示同文件内已有等价 DOMAIN-SUFFIX 覆盖或无 Loon 等价需求，可直接安全丢弃。",
+  "exact": {
+    "DOMAIN-REGEX,^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$": [],
+    "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$": [
+      "DOMAIN-SUFFIX,googlevideo.com"
+    ],
+    "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$": [
+      "DOMAIN-SUFFIX,xn--ngstr-lra8j.com"
+    ],
+    "DOMAIN-REGEX,^speed\\.(coe|open)\\.ad\\.[a-z]{2,6}\\.prod\\.hosts\\.ooklaserver\\.net$": [
+      "DOMAIN-SUFFIX,ooklaserver.net"
+    ],
+    "DOMAIN-REGEX,^ewcdn[0-9]+\\.nowe\\.com$": [
+      "DOMAIN-SUFFIX,nowe.com"
+    ],
+    "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$": [
+      "DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com"
+    ],
+    "DOMAIN-REGEX,.+\\.dkr\\.ecr\\.[^\\.]+\\.amazonaws\\.com$": [
+      "DOMAIN-WILDCARD,*.dkr.ecr.*.amazonaws.com"
+    ],
+    "DOMAIN-REGEX,^.+-mihayo\\.akamaized\\.net$": [
+      "DOMAIN-WILDCARD,*-mihayo.akamaized.net"
+    ],
+    "DOMAIN-REGEX,^cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com$": [
+      "DOMAIN-WILDCARD,cdn*-epicgames-*.file.myqcloud.com"
+    ],
+    "DOMAIN-REGEX,^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$": [
+      "DOMAIN-WILDCARD,epicgames-download*-*.file.myqcloud.com"
+    ],
+    "DOMAIN-REGEX,^epicgames-download\\d\\.akamaized\\.net$": [
+      "DOMAIN-WILDCARD,epicgames-download*.akamaized.net"
+    ],
+    "DOMAIN-REGEX,^hses[1-7]?\\.akamaized\\.net$": [
+      "DOMAIN-WILDCARD,hses*.akamaized.net"
+    ],
+    "DOMAIN-REGEX,^[0-9]+vod-adaptive\\.akamaized\\.net$": [
+      "DOMAIN-WILDCARD,*vod-adaptive.akamaized.net"
+    ],
+    "DOMAIN-REGEX,(^|\\.)apiproxy-device-prod-nlb-.+\\.amazonaws\\.com$": [
+      "DOMAIN-WILDCARD,*apiproxy-device-prod-nlb-*.amazonaws.com"
+    ],
+    "DOMAIN-REGEX,(^|\\.)apiproxy-website-nlb-prod-.+\\.amazonaws\\.com$": [
+      "DOMAIN-WILDCARD,*apiproxy-website-nlb-prod-*.amazonaws.com"
+    ],
+    "DOMAIN-REGEX,(^|\\.)dualstack\\.apiproxy-.+\\.amazonaws\\.com$": [
+      "DOMAIN-WILDCARD,*dualstack.apiproxy-*.amazonaws.com"
+    ],
+    "DOMAIN-REGEX,(^|\\.)dualstack\\.ichnaea-web-.+\\.amazonaws\\.com$": [
+      "DOMAIN-WILDCARD,*dualstack.ichnaea-web-*.amazonaws.com"
+    ],
+    "DOMAIN-REGEX,.+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)$": [
+      "DOMAIN-WILDCARD,*.awsdns-cn-*.biz",
+      "DOMAIN-WILDCARD,*.awsdns-cn-*.com",
+      "DOMAIN-WILDCARD,*.awsdns-cn-*.net",
+      "DOMAIN-WILDCARD,*.awsdns-cn-*.top"
+    ],
+    "DOMAIN-REGEX,.+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$": [
+      "DOMAIN-WILDCARD,*.awsdns-cn-*.cn"
+    ],
+    "DOMAIN-REGEX,.+\\.awsdns-[0-9][0-9]\\.(co\\.uk|com|net|org)$": [
+      "DOMAIN-WILDCARD,*.awsdns-*.co.uk",
+      "DOMAIN-WILDCARD,*.awsdns-*.com",
+      "DOMAIN-WILDCARD,*.awsdns-*.net",
+      "DOMAIN-WILDCARD,*.awsdns-*.org"
+    ],
+    "DOMAIN-REGEX,(\\w+)-static-[0-9]+\\.cdntogo\\.net$": [
+      "DOMAIN-WILDCARD,*-static-*.cdntogo.net"
+    ]
+  }
+}

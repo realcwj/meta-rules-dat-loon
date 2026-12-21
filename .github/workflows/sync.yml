@@ -1,0 +1,96 @@
+name: Sync MetaCubeX meta branch for Loon
+
+on:
+  schedule:
+    # 上游 MetaCubeX/meta-rules-dat run.yml 为 "30 22 * * *" (UTC 22:30 / 北京时间 06:30)
+    # 这里延后 1 小时，每 24 小时执行一次 (UTC 23:30 / 北京时间 07:30)
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-meta-rules-dat-loon
+  cancel-in-progress: false
+
+jobs:
+  convert-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch (converter code)
+        uses: actions/checkout@v4
+        with:
+          path: tool
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sparse checkout MetaCubeX/meta-rules-dat (meta branch)
+        id: upstream
+        run: |
+          git clone --depth=1 --filter=blob:none --no-checkout --branch meta \
+            https://github.com/MetaCubeX/meta-rules-dat.git upstream
+          git -C upstream sparse-checkout init --no-cone
+          git -C upstream sparse-checkout set \
+            '/geo/geosite/classical/*.list' \
+            '/geo/geoip/classical/*.list' \
+            '/geo-lite/geosite/classical/*.list' \
+            '/geo-lite/geoip/classical/*.list' \
+            '/asn/*.list'
+          git -C upstream checkout meta
+          SHA=$(git -C upstream rev-parse HEAD)
+          SHORT_SHA=$(git -C upstream rev-parse --short HEAD)
+          DATE=$(git -C upstream log -1 --format="%cI")
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "date=${DATE}" >> "$GITHUB_OUTPUT"
+          echo "Upstream meta commit: ${SHA} (${DATE})"
+
+      - name: Check whether meta branch is already up to date
+        id: check
+        if: github.event_name == 'schedule'
+        run: |
+          UPSTREAM_SHORT="${{ steps.upstream.outputs.short_sha }}"
+          if git -C tool ls-remote --exit-code --heads origin meta >/dev/null 2>&1; then
+            git -C tool fetch --depth=1 origin meta
+            REMOTE_MSG=$(git -C tool log -1 --format="%s" FETCH_HEAD || true)
+            if echo "$REMOTE_MSG" | grep -q "MetaCubeX/meta-rules-dat@${UPSTREAM_SHORT}"; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "meta branch already synced to upstream ${UPSTREAM_SHORT}; skipping push."
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Convert classical rules to Loon format
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          python tool/scripts/convert.py \
+            --src upstream \
+            --dst output \
+            --regex-map tool/regex_overrides.json \
+            --upstream-sha "${{ steps.upstream.outputs.sha }}" \
+            --upstream-date "${{ steps.upstream.outputs.date }}"
+
+      - name: Publish summary to Actions page
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          head -n 40 output/CONVERSION_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Force-push single commit to meta branch
+        if: steps.check.outputs.skip != 'true'
+        env:
+          UPSTREAM_SHORT: ${{ steps.upstream.outputs.short_sha }}
+          UPSTREAM_DATE: ${{ steps.upstream.outputs.date }}
+        run: |
+          cd output
+          git init -b meta
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync from MetaCubeX/meta-rules-dat@${UPSTREAM_SHORT} (${UPSTREAM_DATE})"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin meta
