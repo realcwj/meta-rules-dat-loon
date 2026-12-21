@@ -35,12 +35,12 @@
 
 ## Loon 引用示例
 
-将 `<USER>` 替换为你的 GitHub 用户名（可直接将 Mihomo `.mrs` 链接的域名换成你的仓库并把后缀改为 `.list`）：
+可直接将 Mihomo `.mrs` 链接的仓库替换为 `realcwj/meta-rules-dat-loon` 并把后缀改为 `.list`：
 
 ```ini
 [Remote Rule]
-https://raw.githubusercontent.com/<USER>/meta-rules-dat-loon/meta/geo/geosite/google.list, policy=Google服务, tag=google, enabled=true
-https://raw.githubusercontent.com/<USER>/meta-rules-dat-loon/meta/geo/geoip/telegram.list, policy=社交与通讯, tag=telegram-ip, enabled=true
+https://raw.githubusercontent.com/realcwj/meta-rules-dat-loon/meta/geo/geosite/google.list, policy=Google服务, tag=google, enabled=true
+https://raw.githubusercontent.com/realcwj/meta-rules-dat-loon/meta/geo/geoip/telegram.list, policy=社交与通讯, tag=telegram-ip, enabled=true
 ```
 
 ## 本地调试
