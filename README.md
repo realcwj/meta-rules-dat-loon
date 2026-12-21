@@ -1,16 +1,16 @@
 # meta-rules-dat-loon
 
-自动追踪 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 的 `meta` 分支，将其中全部 classical 规则集（`geo/` 与 `geo-lite/`）以及 `asn/*.list` 转换为 **Loon 原生兼容格式**，并发布到本仓库的 `meta` 分支（路径与上游保持 1:1 一致）。
+自动追踪 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 的 `meta` 分支，读取其 `geo/` 与 `geo-lite/` 下的 `classical/*.list` 以及 `asn/*.list` 转换为 **Loon 原生兼容格式**，并发布到本仓库的 `meta` 分支（输出时去掉 `classical/` 层级以缩短 Loon 引用路径）。
 
 ## 分支说明
 
 - **`main` 分支**：仅存放转换脚本、正则映射表与 GitHub Actions 工作流（不存放生成的规则产物）。
-- **`meta` 分支**：由 GitHub Actions 自动强推单 commit 产物（保持仓库体积精简），目录结构与上游一致：
-  - `geo/geosite/classical/*.list`
-  - `geo/geoip/classical/*.list`
-  - `geo-lite/geosite/classical/*.list`
-  - `geo-lite/geoip/classical/*.list`
-  - `asn/*.list`
+- **`meta` 分支**：由 GitHub Actions 自动强推单 commit 产物（保持仓库体积精简），目录结构如下：
+  - `geo/geosite/*.list`（对应上游 `geo/geosite/classical/*.list`）
+  - `geo/geoip/*.list`（对应上游 `geo/geoip/classical/*.list`）
+  - `geo-lite/geosite/*.list`（对应上游 `geo-lite/geosite/classical/*.list`）
+  - `geo-lite/geoip/*.list`（对应上游 `geo-lite/geoip/classical/*.list`）
+  - `asn/*.list`（对应上游 `asn/*.list`）
   - `CONVERSION_REPORT.md`（同步与正则转换审计报告）
 
 ## 转换策略
@@ -35,12 +35,12 @@
 
 ## Loon 引用示例
 
-将 `<USER>` 替换为你的 GitHub 用户名：
+将 `<USER>` 替换为你的 GitHub 用户名（可直接将 Mihomo `.mrs` 链接的域名换成你的仓库并把后缀改为 `.list`）：
 
 ```ini
 [Remote Rule]
-https://raw.githubusercontent.com/<USER>/meta-rules-dat-loon/meta/geo/geosite/classical/google.list, policy=Google服务, tag=google, enabled=true
-https://raw.githubusercontent.com/<USER>/meta-rules-dat-loon/meta/geo/geoip/classical/telegram.list, policy=社交与通讯, tag=telegram-ip, enabled=true
+https://raw.githubusercontent.com/<USER>/meta-rules-dat-loon/meta/geo/geosite/google.list, policy=Google服务, tag=google, enabled=true
+https://raw.githubusercontent.com/<USER>/meta-rules-dat-loon/meta/geo/geoip/telegram.list, policy=社交与通讯, tag=telegram-ip, enabled=true
 ```
 
 ## 本地调试

@@ -2,12 +2,12 @@
 """
 将 MetaCubeX/meta-rules-dat (meta 分支) 中的 classical 规则列表全量转换为 Loon 原生兼容格式。
 
-转换范围（保持与上游完全一致的相对路径）:
-  - geo/geosite/classical/*.list
-  - geo/geoip/classical/*.list
-  - geo-lite/geosite/classical/*.list
-  - geo-lite/geoip/classical/*.list
-  - asn/*.list（上游为裸 IPv4/IPv6 CIDR 行，转换为 IP-CIDR / IP-CIDR6 并统一追加 ,no-resolve）
+转换范围与输出路径（从上游 classical 读取，输出时去掉 classical 一级目录以缩短 Loon 引用路径）:
+  - geo/geosite/classical/*.list      -> geo/geosite/*.list
+  - geo/geoip/classical/*.list        -> geo/geoip/*.list
+  - geo-lite/geosite/classical/*.list -> geo-lite/geosite/*.list
+  - geo-lite/geoip/classical/*.list   -> geo-lite/geoip/*.list
+  - asn/*.list                        -> asn/*.list（上游为裸 IPv4/IPv6 CIDR 行，转换为 IP-CIDR / IP-CIDR6 并统一追加 ,no-resolve）
 
 核心转换规则:
   1. IP-CIDR / IP-CIDR6:
@@ -38,18 +38,18 @@ from pathlib import Path
 from typing import Any
 
 
-TARGET_CLASSICAL_DIRS = (
-    "geo/geosite/classical",
-    "geo/geoip/classical",
-    "geo-lite/geosite/classical",
-    "geo-lite/geoip/classical",
+TARGET_CLASSICAL_MAPPINGS = (
+    ("geo/geosite/classical", "geo/geosite"),
+    ("geo/geoip/classical", "geo/geoip"),
+    ("geo-lite/geosite/classical", "geo-lite/geosite"),
+    ("geo-lite/geoip/classical", "geo-lite/geoip"),
 )
 
-TARGET_BARE_CIDR_DIRS = (
-    "asn",
+TARGET_BARE_CIDR_MAPPINGS = (
+    ("asn", "asn"),
 )
 
-ALL_TARGET_DIRS = TARGET_CLASSICAL_DIRS + TARGET_BARE_CIDR_DIRS
+ALL_OUTPUT_DIRS = tuple(dst for _, dst in (*TARGET_CLASSICAL_MAPPINGS, *TARGET_BARE_CIDR_MAPPINGS))
 
 # 安全的通配符字符集检查：至少包含两段字面后缀（例如 *.example.com），防止误生成 *.com / * 之类的过宽规则
 WILDCARD_SAFE_RE = re.compile(r"^[a-z0-9*.-]+$")
@@ -343,7 +343,7 @@ def render_meta_readme(upstream_sha: str, upstream_date: str, stats: ConversionS
         "",
         "本分支由 GitHub Actions 自动同步并清洗自 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta) 的 `meta` 分支，输出 **Loon 原生兼容** 的 `.list` 规则集。",
         "",
-        "- **目录结构**：与上游 `meta` 分支路径严格 1:1 对应（`geo/geosite/classical/*.list`、`geo/geoip/classical/*.list`、`geo-lite/geosite/classical/*.list`、`geo-lite/geoip/classical/*.list`、`asn/*.list`）。",
+        "- **目录结构**：读取上游 `classical/` 与 `asn/` 后输出（去掉 `classical/` 层级以缩短引用路径：`geo/geosite/*.list`、`geo/geoip/*.list`、`geo-lite/geosite/*.list`、`geo-lite/geoip/*.list`、`asn/*.list`）。",
         "- **清洗规则**：",
         "  - `DOMAIN-REGEX` → 人工核验映射 / 保守安全自动转为 `DOMAIN-WILDCARD`，无法安全转换的条目剔除并写入 [CONVERSION_REPORT.md](./CONVERSION_REPORT.md)；",
         "  - `geoip` 中的 IPv6 网段由误标的 `IP-CIDR,` 修正为 `IP-CIDR6,`；",
@@ -363,7 +363,7 @@ def render_meta_readme(upstream_sha: str, upstream_date: str, stats: ConversionS
         "",
         "## 目录文件数",
     ]
-    for d in ALL_TARGET_DIRS:
+    for d in ALL_OUTPUT_DIRS:
         lines.append(f"- `{d}/`: {stats.dir_counts.get(d, 0)} 个 `.list` 文件")
     lines.append("")
     return "\n".join(lines)
@@ -450,21 +450,26 @@ def main() -> None:
     stats = ConversionStats()
     header_tag = f"# Converted from MetaCubeX/meta-rules-dat@{(args.upstream_sha[:7] if args.upstream_sha else 'meta')} for Loon\n"
 
-    for rel_dir in ALL_TARGET_DIRS:
-        in_dir = src_root / rel_dir
+    mappings = [
+        (src_dir, dst_dir, False) for src_dir, dst_dir in TARGET_CLASSICAL_MAPPINGS
+    ] + [
+        (src_dir, dst_dir, True) for src_dir, dst_dir in TARGET_BARE_CIDR_MAPPINGS
+    ]
+
+    for src_rel_dir, dst_rel_dir, is_bare_cidr in mappings:
+        in_dir = src_root / src_rel_dir
         if not in_dir.exists():
             continue
-        out_dir = dst_root / rel_dir
+        out_dir = dst_root / dst_rel_dir
         out_dir.mkdir(parents=True, exist_ok=True)
-        is_bare_cidr = rel_dir in TARGET_BARE_CIDR_DIRS
         for src_file in sorted(in_dir.glob("*.list")):
-            rel_path = f"{rel_dir}/{src_file.name}"
+            rel_path = f"{dst_rel_dir}/{src_file.name}"
             if is_bare_cidr:
                 converted_lines = convert_bare_cidr_file(src_file, stats)
             else:
                 converted_lines = convert_file(src_file, rel_path, regex_overrides, stats)
             stats.total_files += 1
-            stats.dir_counts[rel_dir] += 1
+            stats.dir_counts[dst_rel_dir] += 1
             stats.total_rules_out += len(converted_lines)
             out_file = out_dir / src_file.name
             if converted_lines:
