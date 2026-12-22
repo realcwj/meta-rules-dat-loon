@@ -4,7 +4,7 @@
 
 ## 分支说明
 
-- **`main` 分支**：仅存放转换脚本、正则映射表与 GitHub Actions 工作流（不存放生成的规则产物）。
+- **`main` 分支**：存放转换脚本、正则映射表、GitHub Actions 工作流，以及 `external/` 下手工维护的补充规则（不存放自动生成的规则产物）。
 - **`meta` 分支**：由 GitHub Actions 自动强推单 commit 产物（保持仓库体积精简），目录结构如下：
   - `geo/geosite/*.list`（对应上游 `geo/geosite/classical/*.list`）
   - `geo/geoip/*.list`（对应上游 `geo/geoip/classical/*.list`）
@@ -32,6 +32,19 @@
 - 本仓库定时为 `cron: "30 23 * * *"`（UTC 23:30 / 北京时间 07:30），延后 1 小时，每 24 小时执行一次，并支持手动 `workflow_dispatch`。
 
 > 提示：上游因 GitHub 队列及构建耗时，实际提交时间有时会晚于 06:30 UTC+8（例如 09:27 UTC+8）。若后续希望当天同步到最新提交，只需将 `.github/workflows/sync.yml` 中的 `cron` 调整为如 `"0 2 * * *"`（北京时间 10:00）。
+
+## 手工维护规则（`main` 分支 `external/`）
+
+`external/` 下为手工维护的补充规则，不参与 `meta` 分支自动转换，可直接通过 `raw.githubusercontent.com` 在线引用：
+
+| 文件 | 适用客户端 | 内容 |
+| --- | --- | --- |
+| `external/clash/clash-stun-domain.yaml` | Mihomo / Clash（`behavior: classical`、`format: yaml`） | `DOMAIN-KEYWORD,stun.` |
+| `external/clash/clash-stun-port.yaml` | Mihomo / Clash（`behavior: classical`、`format: yaml`） | STUN/TURN 标准端口 `DST-PORT`（TCP+UDP） |
+| `external/loon/loon-stun-domain.list` | Loon `[Remote Rule]` | `DOMAIN-KEYWORD,stun.` |
+| `external/loon/loon-stun-port.list` | Loon `[Remote Rule]` | STUN/TURN 标准端口 `DEST-PORT`（要求 Loon 3.1.7+） |
+
+> 域名关键词规则必须与 [`meta/geo/geosite/category-stun.list`](https://raw.githubusercontent.com/realcwj/meta-rules-dat-loon/meta/geo/geosite/category-stun.list)（Mihomo 可用 MetaCubeX 的 `category-stun.mrs`）配合使用：`category-stun` 覆盖不含 `stun.` 前缀的 STUN/TURN 精确域名，`stun-domain` 补充 `DOMAIN-KEYWORD,stun.`，`stun-port` 负责标准端口兜底。
 
 ## Loon 引用示例
 

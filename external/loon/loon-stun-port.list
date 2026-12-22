@@ -1,0 +1,7 @@
+# WebRTC 防泄露：STUN/TURN 标准端口（Loon 远程规则，配合 policy=WebRTC Block (Port) 使用）
+# Loon 端口规则使用 DEST-PORT（要求 3.1.7+），同时匹配 TCP 与 UDP；19302-19309 为 Google STUN 端口区间
+DEST-PORT,3478
+DEST-PORT,5349
+DEST-PORT,19302-19309
+# 建议与下面的 STUN/TURN 精确域名规则集一起使用，域名优先拦截、端口规则兜底：
+# https://raw.githubusercontent.com/realcwj/meta-rules-dat-loon/meta/geo/geosite/category-stun.list

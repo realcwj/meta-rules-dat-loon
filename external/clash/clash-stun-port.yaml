@@ -1,0 +1,15 @@
+# WebRTC 防泄露：STUN/TURN 标准端口（Mihomo/Clash classical 规则集，behavior: classical / format: yaml）
+# DST-PORT 同时匹配 TCP 与 UDP，不附加 NETWORK 条件；19302-19309 为 Google STUN 端口区间
+payload:
+  - DST-PORT,3478
+  - DST-PORT,5349
+  - DST-PORT,19302
+  - DST-PORT,19303
+  - DST-PORT,19304
+  - DST-PORT,19305
+  - DST-PORT,19306
+  - DST-PORT,19307
+  - DST-PORT,19308
+  - DST-PORT,19309
+# 建议与下面的 STUN/TURN 精确域名规则集一起使用，域名优先拦截、端口规则兜底：
+# https://raw.githubusercontent.com/realcwj/meta-rules-dat-loon/meta/geo/geosite/category-stun.list
