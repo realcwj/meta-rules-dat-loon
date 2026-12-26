@@ -1,0 +1,4 @@
+# Converted from MetaCubeX/meta-rules-dat@e3cc6f2 for Loon
+DOMAIN-SUFFIX,banned.video
+DOMAIN-SUFFIX,infowars.com
+DOMAIN-SUFFIX,infowarsmedia.com

@@ -1,0 +1,7 @@
+# Converted from MetaCubeX/meta-rules-dat@e3cc6f2 for Loon
+DOMAIN-SUFFIX,pki.goog
+DOMAIN,clients1.google.com
+DOMAIN,pki-goog.l.google.com
+DOMAIN,pki.google.com
+DOMAIN,preprod-publicca.googleapis.com
+DOMAIN,publicca.googleapis.com

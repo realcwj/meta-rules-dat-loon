@@ -1,0 +1,25 @@
+# Converted from MetaCubeX/meta-rules-dat@e3cc6f2 for Loon
+IP-CIDR,103.28.84.0/22,no-resolve
+IP-CIDR,103.98.128.0/22,no-resolve
+IP-CIDR,103.167.187.0/24,no-resolve
+IP-CIDR,103.167.232.0/23,no-resolve
+IP-CIDR,103.171.243.0/24,no-resolve
+IP-CIDR,150.107.204.0/22,no-resolve
+IP-CIDR6,2001:df7:5680::/48,no-resolve
+IP-CIDR6,2406:b700::/44,no-resolve
+IP-CIDR6,2406:b700:10::/47,no-resolve
+IP-CIDR6,2406:b700:12::/48,no-resolve
+IP-CIDR6,2406:b700:15::/48,no-resolve
+IP-CIDR6,2406:b700:16::/47,no-resolve
+IP-CIDR6,2406:b700:18::/45,no-resolve
+IP-CIDR6,2406:b700:20::/43,no-resolve
+IP-CIDR6,2406:b700:40::/42,no-resolve
+IP-CIDR6,2406:b700:80::/41,no-resolve
+IP-CIDR6,2406:b700:100::/40,no-resolve
+IP-CIDR6,2406:b700:200::/39,no-resolve
+IP-CIDR6,2406:b700:400::/38,no-resolve
+IP-CIDR6,2406:b700:800::/37,no-resolve
+IP-CIDR6,2406:b700:1000::/36,no-resolve
+IP-CIDR6,2406:b700:2000::/35,no-resolve
+IP-CIDR6,2406:b700:4000::/34,no-resolve
+IP-CIDR6,2406:b700:8000::/33,no-resolve

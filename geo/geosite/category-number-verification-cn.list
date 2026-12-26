@@ -1,0 +1,8 @@
+# Converted from MetaCubeX/meta-rules-dat@e3cc6f2 for Loon
+DOMAIN-SUFFIX,cmpassport.com
+DOMAIN,enrichgw.10010.com
+DOMAIN,hap.10010.com
+DOMAIN,hs.wosms.cn
+DOMAIN,id6.me
+DOMAIN,opencloud.wostore.cn
+DOMAIN-WILDCARD,nis*.10010.com

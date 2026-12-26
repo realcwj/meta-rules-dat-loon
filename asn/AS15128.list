@@ -1,0 +1,27 @@
+# Converted from MetaCubeX/meta-rules-dat@e3cc6f2 for Loon
+IP-CIDR,99.217.128.0/17,no-resolve
+IP-CIDR,99.223.192.0/18,no-resolve
+IP-CIDR,104.250.64.0/19,no-resolve
+IP-CIDR,147.194.0.0/16,no-resolve
+IP-CIDR,192.235.128.0/18,no-resolve
+IP-CIDR,192.235.192.0/21,no-resolve
+IP-CIDR,192.235.200.0/24,no-resolve
+IP-CIDR,192.235.203.0/24,no-resolve
+IP-CIDR,192.235.204.0/23,no-resolve
+IP-CIDR,192.235.207.0/24,no-resolve
+IP-CIDR,192.235.208.0/21,no-resolve
+IP-CIDR,192.235.216.0/22,no-resolve
+IP-CIDR,192.235.220.0/24,no-resolve
+IP-CIDR,192.235.222.0/23,no-resolve
+IP-CIDR,192.235.224.0/19,no-resolve
+IP-CIDR,209.163.64.0/22,no-resolve
+IP-CIDR,209.163.68.0/24,no-resolve
+IP-CIDR,209.163.70.0/23,no-resolve
+IP-CIDR,209.163.72.0/21,no-resolve
+IP-CIDR,209.163.80.0/20,no-resolve
+IP-CIDR6,2604:fb80::/36,no-resolve
+IP-CIDR6,2604:fb80:1600::/48,no-resolve
+IP-CIDR6,2604:fb80:6000::/36,no-resolve
+IP-CIDR6,2604:fb80:f001::/48,no-resolve
+IP-CIDR6,2604:fb80:f002::/48,no-resolve
+IP-CIDR6,2604:fb80:f00a::/47,no-resolve

@@ -1,0 +1,24 @@
+# Converted from MetaCubeX/meta-rules-dat@e3cc6f2 for Loon
+IP-CIDR,103.163.182.0/23,no-resolve
+IP-CIDR,103.186.196.0/23,no-resolve
+IP-CIDR,111.119.48.0/23,no-resolve
+IP-CIDR,157.119.70.0/23,no-resolve
+IP-CIDR,162.4.232.0/23,no-resolve
+IP-CIDR,203.9.210.0/23,no-resolve
+IP-CIDR6,2001:df6:2380::/48,no-resolve
+IP-CIDR6,2400:74e0::/43,no-resolve
+IP-CIDR6,2400:74e0:21::/48,no-resolve
+IP-CIDR6,2400:74e0:22::/47,no-resolve
+IP-CIDR6,2400:74e0:24::/46,no-resolve
+IP-CIDR6,2400:74e0:28::/45,no-resolve
+IP-CIDR6,2400:74e0:30::/44,no-resolve
+IP-CIDR6,2400:74e0:40::/42,no-resolve
+IP-CIDR6,2400:74e0:80::/41,no-resolve
+IP-CIDR6,2400:74e0:100::/40,no-resolve
+IP-CIDR6,2400:74e0:200::/39,no-resolve
+IP-CIDR6,2400:74e0:400::/38,no-resolve
+IP-CIDR6,2400:74e0:800::/37,no-resolve
+IP-CIDR6,2400:74e0:1000::/36,no-resolve
+IP-CIDR6,2400:74e0:2000::/35,no-resolve
+IP-CIDR6,2400:74e0:4000::/34,no-resolve
+IP-CIDR6,2400:74e0:8000::/33,no-resolve

@@ -1,0 +1,4 @@
+# Converted from MetaCubeX/meta-rules-dat@e3cc6f2 for Loon
+IP-CIDR,23.151.112.0/24,no-resolve
+IP-CIDR,130.12.101.0/24,no-resolve
+IP-CIDR,192.149.99.0/24,no-resolve
