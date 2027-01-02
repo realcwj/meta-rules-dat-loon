@@ -1,0 +1,5 @@
+# Converted from MetaCubeX/meta-rules-dat@5eb241f for Loon
+DOMAIN-SUFFIX,cisco.cn
+DOMAIN-SUFFIX,cisco.com.cn
+DOMAIN-SUFFIX,network-auth.cn
+DOMAIN-SUFFIX,webex.com.cn
